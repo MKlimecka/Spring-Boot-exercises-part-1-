@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### database configuration ###
+scr/main/resources/application-dev.yml

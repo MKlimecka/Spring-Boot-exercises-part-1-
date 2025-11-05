@@ -20,8 +20,8 @@ public class StoreApplication {
 //		manager.sendNotification("This is a test");
 
 		ApplicationContext context = SpringApplication.run(StoreApplication.class, args);
-		var userService = context.getBean(UserService.class);
-		userService.registerUser(new User(1L, "miki@wp.pl", "12345", "miki"));
+//		var userService = context.getBean(UserService.class);
+//		userService.registerUser(new User(1L, "miki@wp.pl", "12345", "miki"));
 
 
 }}
