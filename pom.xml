@@ -70,8 +70,20 @@
 			<artifactId>flyway-mysql</artifactId>
             <version>11.7.2</version>
 		</dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.32</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.32</version>
+            <scope>annotationProcessor</scope>
+        </dependency>
 
-	</dependencies>
+    </dependencies>
 	<repositories>
 		<repository>
 			<id>central</id>
