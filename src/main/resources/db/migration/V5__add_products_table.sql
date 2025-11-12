@@ -7,4 +7,5 @@ create table products
     category_id tinyint        not null,
     constraint products___fk
         foreign key (category_id) references categories (id)
+            on delete restrict
 );
