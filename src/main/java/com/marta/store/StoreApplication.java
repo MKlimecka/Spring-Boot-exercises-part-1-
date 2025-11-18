@@ -1,10 +1,9 @@
 package com.marta.store;
 
-import com.marta.store.entities.User;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
-import com.marta.store.repositories.UserRepository;
+import com.marta.store.services.UserService;
 
 import static com.fasterxml.jackson.databind.util.ClassUtil.name;
 
@@ -13,9 +12,9 @@ public class StoreApplication {
 
 	public static void main(String[] args) {
         ApplicationContext context = SpringApplication.run(StoreApplication.class, args);
-        var repository = context.getBean(UserRepository.class);
+        var service = context.getBean(UserService.class);
 
-        repository.deleteById(1L);
+        service.deleteRelated();
 
 
 }}

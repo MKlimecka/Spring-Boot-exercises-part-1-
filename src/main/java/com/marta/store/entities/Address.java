@@ -22,7 +22,8 @@ public class Address {
     private String city;
     @Column(name ="zip")
     private String zip;
-    @ManyToOne
+
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "User_id")
     @ToString.Exclude
     private User user;

@@ -3,11 +3,11 @@ package com.marta.store;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserService {
+public class UserExampleService {
     private final UserExampleRepository userExampleRepository;
     private final NotificationService notificationService;
 
-    public UserService(UserExampleRepository userExampleRepository, NotificationService notificationService) {
+    public UserExampleService(UserExampleRepository userExampleRepository, NotificationService notificationService) {
         this.userExampleRepository = userExampleRepository;
         this.notificationService = notificationService;
     }
