@@ -12,3 +12,5 @@ payment-gataway: stripe
 mail:
   host: https://smtp.gmail.com
   port: 5761
+jpa:
+  show-sql: true

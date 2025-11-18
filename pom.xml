@@ -99,7 +99,7 @@
                 <version>11.7.2</version>
                 <configuration>
                     <url>${flyway.url}</url>
-                    <user>${flyway.user}</user>
+                    <userExample>${flyway.userExample}</userExample>
                     <password>${flyway.password}</password>
                     <cleanDisabled>false</cleanDisabled>
                     <locations>

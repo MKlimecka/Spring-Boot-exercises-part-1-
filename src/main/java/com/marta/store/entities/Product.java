@@ -1,4 +1,4 @@
-package entities;
+package com.marta.store.entities;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -7,8 +7,6 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 import java.math.BigDecimal;
-import java.util.HashSet;
-import java.util.Set;
 
 @Builder
 @NoArgsConstructor
@@ -24,11 +22,6 @@ public class Product {
 
     @Column(name ="name")
     private String name;
-
-    @Column(name = "description")
-    private String description;
-
-    @Column(name ="price")
     private BigDecimal price;
 
     @ManyToOne

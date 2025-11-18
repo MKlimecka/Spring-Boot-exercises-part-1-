@@ -1,12 +1,12 @@
 package com.marta.store;
 
-public class User {
+public class UserExample {
     private Long id;
     private String email;
     private String password;
     private String name;
 
-    public User(Long id, String email, String password, String name) {
+    public UserExample(Long id, String email, String password, String name) {
         this.id = id;
         this.email = email;
         this.password = password;

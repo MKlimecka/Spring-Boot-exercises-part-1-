@@ -1,4 +1,4 @@
-package entities;
+package com.marta.store.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
