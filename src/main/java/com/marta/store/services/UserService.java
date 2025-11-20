@@ -105,5 +105,14 @@ public class UserService {
         var products =  productRepository.findByCategory(new Category(3L));
         products.forEach(System.out::println);
     }
+    @Transactional
+    public void fetchUsers(){
+        var users = userRepository.findAllWithAddresses();
+        users.forEach(u -> {
+            System.out.println(u);
+            u.getAddresses().forEach(System.out::println);
+        });
+
+    }
 
 }
