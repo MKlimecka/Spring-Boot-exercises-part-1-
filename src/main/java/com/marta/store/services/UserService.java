@@ -101,4 +101,9 @@ public class UserService {
         productRepository.updateProductByCategory(BigDecimal.valueOf(20), 2L);
     }
 
+    public void fetchProducts(){
+        var products =  productRepository.findByCategory(new Category(3L));
+        products.forEach(System.out::println);
+    }
+
 }

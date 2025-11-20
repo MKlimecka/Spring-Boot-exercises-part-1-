@@ -1,5 +1,8 @@
 package com.marta.store.repositories;
 
+import com.marta.store.dtos.ProductSummary;
+import com.marta.store.dtos.ProductSummaryDTO;
+import com.marta.store.entities.Category;
 import com.marta.store.entities.Product;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -21,4 +24,8 @@ public interface ProductRepository extends CrudRepository<Product, Long> {
     @Modifying
     @Query("update Product p set p.price = :newPrice where p.category.id = :categoryId" )
     void updateProductByCategory(BigDecimal newPrice, Long categoryId);
+
+
+    @Query("select p.id from Product p where p.category = :category")
+    List<ProductSummary> findByCategory(@Param("category") Category category);
 }
