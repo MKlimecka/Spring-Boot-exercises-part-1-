@@ -1,7 +1,24 @@
 package com.marta.store.repositories;
 
 import com.marta.store.entities.Product;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.repository.query.Param;
+
+import java.math.BigDecimal;
+import java.util.List;
 
 public interface ProductRepository extends CrudRepository<Product, Long> {
+    List<Product> findByName(String name);
+
+    @Query("select p from Product p where p.price between :min and :max order by p.name")
+    List<Product> findProducts(@Param("min")BigDecimal min, @Param("max")BigDecimal max);
+
+    @Query("select count(*) from Product p where p.price between :min and :max")
+    long countProducts(@Param("min")BigDecimal min, @Param("max")BigDecimal max);
+
+    @Modifying
+    @Query("update Product p set p.price = :newPrice where p.category.id = :categoryId" )
+    void updateProductByCategory(BigDecimal newPrice, Long categoryId);
 }

@@ -96,5 +96,9 @@ public class UserService {
 //        });
         productRepository.deleteById(1L);
     }
+    @Transactional
+    public void updateProductPrices(){
+        productRepository.updateProductByCategory(BigDecimal.valueOf(20), 2L);
+    }
 
 }
