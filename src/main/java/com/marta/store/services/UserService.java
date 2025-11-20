@@ -1,16 +1,19 @@
 package com.marta.store.services;
 
+import com.marta.store.InMemoryUserExampleRepository;
 import com.marta.store.entities.Address;
+import com.marta.store.entities.Category;
+import com.marta.store.entities.Product;
 import com.marta.store.entities.User;
-import com.marta.store.repositories.AddressRepository;
-import com.marta.store.repositories.ProfileRepository;
-import com.marta.store.repositories.UserRepository;
+import com.marta.store.repositories.*;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.springframework.http.server.DelegatingServerHttpResponse;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
 
 @Service
 @AllArgsConstructor
@@ -19,6 +22,8 @@ public class UserService {
     private final ProfileRepository profileRepository;
     private final AddressRepository addressRepository;
     private final EntityManager entityManager;
+    private final CategoryRepository categoryRepository;
+    private ProductRepository productRepository;
 
     @Transactional
     public void showEntityStates(){
@@ -67,7 +72,29 @@ public class UserService {
 
     }
     public void deleteRelated(){
-        userRepository.deleteById(4L);
+        var user = userRepository.findById(5L).orElseThrow();
+        var address = user.getAddresses().getFirst();
+        user.removeAddress(address);
+        userRepository.save(user);
+    }
+    @Transactional
+    public void manageProduct(){
+//        var category = categoryRepository.findById(2L).orElseThrow();
+//        var product = Product.builder()
+//                .name("Product2")
+//                .price(BigDecimal.valueOf(10))
+//                .description("Description 2")
+//                .category(category)
+//                        .build();
+//
+//    productRepository.save(product);
+//        var user = userRepository.findById(5L).orElseThrow();
+//        var products = productRepository.findAll();
+//        products.forEach(product -> {
+//            user.addFavoriteProduct(product);
+//            userRepository.save(user);
+//        });
+        productRepository.deleteById(1L);
     }
 
 }

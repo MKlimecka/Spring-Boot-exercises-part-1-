@@ -22,9 +22,14 @@ public class Product {
 
     @Column(name ="name")
     private String name;
+
+    @Column(name ="price")
     private BigDecimal price;
 
-    @ManyToOne
+    @Column(name ="description")
+    private String description;
+
+    @ManyToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "category_id")
     private Category category;
 
