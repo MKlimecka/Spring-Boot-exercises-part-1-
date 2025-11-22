@@ -1,16 +1,12 @@
 package com.marta.store.services;
 
-import com.marta.store.InMemoryUserExampleRepository;
 import com.marta.store.entities.Address;
 import com.marta.store.entities.Category;
-import com.marta.store.entities.Product;
 import com.marta.store.entities.User;
 import com.marta.store.repositories.*;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
-import org.springframework.http.server.DelegatingServerHttpResponse;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -112,7 +108,9 @@ public class UserService {
             System.out.println(u);
             u.getAddresses().forEach(System.out::println);
         });
-
     }
-
+    public void printLoyalProfiles(){
+        var users = userRepository.findLoyalUsers(50);
+        users.forEach (p -> System.out.println(p.getId() + " " + p.getEmail()));
+    }
 }
