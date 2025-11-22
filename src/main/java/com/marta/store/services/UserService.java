@@ -111,6 +111,12 @@ public class UserService {
         var products = productRepository.findAll(example);
         products.forEach(System.out::println);
     }
+
+    public void findProductsByCriteria(){
+        var products = productRepository.findProductByCriteria(null, BigDecimal.valueOf(1), null);
+        products.forEach(System.out::println);
+    }
+
     @Transactional
     public void fetchUsers(){
         var users = userRepository.findAllWithAddresses();
