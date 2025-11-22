@@ -2,11 +2,14 @@ package com.marta.store.services;
 
 import com.marta.store.entities.Address;
 import com.marta.store.entities.Category;
+import com.marta.store.entities.Product;
 import com.marta.store.entities.User;
 import com.marta.store.repositories.*;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Example;
+import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -98,7 +101,14 @@ public class UserService {
     }
 
     public void fetchProducts(){
-        var products =  productRepository.findByCategory(new Category(3L));
+        var product =  new Product();
+        product.setName("Product");
+
+        var macher = ExampleMatcher.matching()
+                .withIgnoreNullValues()
+                .withStringMatcher(ExampleMatcher.StringMatcher.CONTAINING);
+        var example = Example.of(product, macher);
+        var products = productRepository.findAll(example);
         products.forEach(System.out::println);
     }
     @Transactional
