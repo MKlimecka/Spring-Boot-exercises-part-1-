@@ -5,11 +5,13 @@ import com.marta.store.entities.Category;
 import com.marta.store.entities.Product;
 import com.marta.store.entities.User;
 import com.marta.store.repositories.*;
+import com.marta.store.repositories.specifications.ProductSpec;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.ExampleMatcher;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -115,6 +117,21 @@ public class UserService {
     public void findProductsByCriteria(){
         var products = productRepository.findProductByCriteria(null, BigDecimal.valueOf(1), null);
         products.forEach(System.out::println);
+    }
+
+    public void fetchProductsBySpecification(String name, BigDecimal minPrice,  BigDecimal maxPrice){
+        Specification<Product> spec = (root, query, cb) -> null;
+        if (minPrice != null) {
+            spec = spec.and(ProductSpec.hasName("name"));
+        }
+        if (minPrice != null) {
+            spec = spec.and(ProductSpec.hasPriceGraterThenOrEqualTo(minPrice));
+        }
+        if (maxPrice != null) {
+            spec = spec.and(ProductSpec.hasPriceLessThenOrEqualTo(maxPrice));
+        }
+    productRepository.findAll(spec).forEach(System.out::println);
+
     }
 
     @Transactional
