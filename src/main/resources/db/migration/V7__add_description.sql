@@ -1,6 +1,0 @@
-ALTER TABLE products
-    ADD `description` TEXT NULL;
-ALTER TABLE products
-    MODIFY `description` TEXT NOT NULL;
-ALTER TABLE products
-    MODIFY id BIGINT AUTO_INCREMENT;
