@@ -25,6 +25,7 @@ public class Category {
     private String name;
 
     @OneToMany(mappedBy = "category")
+    @ToString.Exclude
     private Set<Product> products = new HashSet<>();
 
     public Category(String name) {

@@ -16,7 +16,7 @@ import java.util.List;
 
 @AllArgsConstructor
 @Repository
-public class ProductCriteriaRepiositoryImpl implements ProductCriteriaRepository{
+public class ProductCriteriaRepositoryImpl implements ProductCriteriaRepository{
     @PersistenceContext
     private final EntityManager entityManager;
 
